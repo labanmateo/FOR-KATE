@@ -1,215 +1,199 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2575.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
-  </style>
+<meta charset="UTF-8">
+<title>💌 My Valentine!</title>
+<style>
+
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  background: linear-gradient(135deg, #ffd1dc, #ffe6f0);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Front Card */
+.card {
+  background: #ff9ecf;
+  width: 260px; height: 180px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: 0.3s;
+}
+.card:hover { transform: scale(1.05); }
+.card h1 { color: white; font-size: 22px; text-align: center; }
+
+/* Popup */
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  display: none; align-items: center; justify-content: center;
+}
+.popup {
+  background: white; padding: 30px; border-radius: 20px;
+  text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+.btn {
+  margin-top: 20px; padding: 12px 22px; font-size: 18px;
+  border: none; border-radius: 10px; cursor: pointer;
+}
+.yes { background: #ff5c8d; color: white; }
+.no { background: #aaa; color: white; margin-left: 10px; }
+
+/* Heart Confetti */
+.confetti {
+  position: absolute;
+  font-size: 22px;
+  animation: fall 3s ease-out forwards;
+}
+@keyframes fall {
+  to { transform: translateY(500px) rotate(360deg); opacity: 0; }
+}
+
+/* Final Paper */
+#finalPaper {
+  display: none;
+  background: #e60026;
+  color: black;
+  border: 4px solid #330000;
+  padding: 25px;
+  border-radius: 18px;
+  max-width: 520px;
+  text-align: center;
+}
+#finalPaper h1 { font-size: 28px; margin-bottom: 10px; }
+#finalPaper p { font-size: 20px; margin: 8px 0; }
+
+/* Countdown */
+#countdown {
+  margin: 15px 0;
+  background: #ffccd5;
+  padding: 15px;
+  border-radius: 14px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* Hidden Note */
+#hiddenNote {
+  display: none;
+  margin-top: 20px;
+  background: white;
+  border-radius: 15px;
+  padding: 18px;
+  font-size: 18px;
+  color: #b30059;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+
+</style>
 </head>
+
 <body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="en"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
-<p class="p1">&lt;title&gt;💌 My Valentine!&lt;/title&gt;</p>
-<p class="p1">&lt;style&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">body {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>margin: 0;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>font-family: 'Comic Sans MS', cursive, sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>background: linear-gradient(135deg, #ffd1dc, #ffe6f0);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>height: 100vh;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>overflow: hidden;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">/* Front Card */</p>
-<p class="p1">.card {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>background: #ff9ecf;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>width: 260px; height: 180px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 16px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>box-shadow: 0 10px 25px rgba(0,0,0,0.2);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>display: flex; align-items: center; justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>cursor: pointer; transition: 0.3s;</p>
-<p class="p1">}</p>
-<p class="p1">.card:hover { transform: scale(1.05); }</p>
-<p class="p1">.card h1 { color: white; font-size: 22px; text-align: center; }</p>
-<p class="p2"><br></p>
-<p class="p1">/* Popup */</p>
-<p class="p1">.overlay {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>position: fixed; inset: 0; background: rgba(0,0,0,0.5);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>display: none; align-items: center; justify-content: center;</p>
-<p class="p1">}</p>
-<p class="p1">.popup {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>background: white; padding: 30px; border-radius: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>text-align: center; box-shadow: 0 15px 40px rgba(0,0,0,0.25);</p>
-<p class="p1">}</p>
-<p class="p1">.btn {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>margin-top: 20px; padding: 12px 22px; font-size: 18px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>border: none; border-radius: 10px; cursor: pointer;</p>
-<p class="p1">}</p>
-<p class="p1">.yes { background: #ff5c8d; color: white; }</p>
-<p class="p1">.no { background: #aaa; color: white; margin-left: 10px; }</p>
-<p class="p2"><br></p>
-<p class="p1">/* Heart Confetti */</p>
-<p class="p1">.confetti {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>position: absolute;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>font-size: 22px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>animation: fall 3s ease-out forwards;</p>
-<p class="p1">}</p>
-<p class="p1">@keyframes fall {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>to { transform: translateY(500px) rotate(360deg); opacity: 0; }</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">/* Final Paper */</p>
-<p class="p1">#finalPaper {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>display: none;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>background: #e60026;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>color: black;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>border: 4px solid #330000;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>padding: 25px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 18px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>max-width: 520px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>text-align: center;</p>
-<p class="p1">}</p>
-<p class="p1">#finalPaper h1 { font-size: 28px; margin-bottom: 10px; }</p>
-<p class="p1">#finalPaper p { font-size: 20px; margin: 8px 0; }</p>
-<p class="p2"><br></p>
-<p class="p1">/* Countdown */</p>
-<p class="p1">#countdown {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>margin: 15px 0;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>background: #ffccd5;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>padding: 15px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 14px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>font-size: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>font-weight: bold;</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">/* Hidden Note */</p>
-<p class="p1">#hiddenNote {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>display: none;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>margin-top: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>background: white;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>border-radius: 15px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>padding: 18px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>font-size: 18px;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>color: #b30059;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>box-shadow: 0 8px 20px rgba(0,0,0,0.18);</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;audio id="loveSong" loop autoplay&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;source src="love.mp3" type="audio/mpeg"&gt;</p>
-<p class="p1">&lt;/audio&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;div class="card" onclick="showPopup()"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1&gt;💌 Click Me!&lt;/h1&gt;</p>
-<p class="p1">&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;div class="overlay" id="overlay"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="popup" onclick="event.stopPropagation()"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;Will you be my Valentine? 💕&lt;/h2&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="btn yes" onclick="sayYes()"&gt;Yes!&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="btn no" onclick="closePopup()"&gt;No 😢&lt;/button&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p1">&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;div id="finalPaper"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1&gt;💘 It’s a Date!&lt;/h1&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="countdown"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>⏳ Counting down to our date...</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;p&gt;Reservation at:&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;strong&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;p&gt;317 Pacific Coast Highway&lt;br&gt;Huntington Beach, CA 92648&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/strong&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;p&gt;🕖 7:15 PM — February 14&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;p&gt;&lt;em&gt;Duke's Huntington Beach&lt;/em&gt;&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;p&gt;🐚 Ocean breeze, seafood, laughs &amp; memories!&lt;/p&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;p&gt;See you there, cutie! 💞&lt;/p&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="hiddenNote"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>💌 &lt;em&gt;I love you so much Katers — I can’t wait to see your beautiful self in the hotel that night.&lt;/em&gt; 💗</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;button onclick="showNote()" style="margin-top:12px; padding:10px 18px; font-size:18px; border:none; border-radius:10px; background:#ff5c8d; color:white; cursor:pointer;"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>Open My Secret Note 💖</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/button&gt;</p>
-<p class="p1">&lt;/div&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;script&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">// Confetti hearts</p>
-<p class="p1">function throwHearts() {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>const hearts = ["💗","💖","💕","❤️","💘"];</p>
-<p class="p1"><span class="Apple-converted-space">  </span>for(let i=0;i&lt;30;i++) {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>let span = document.createElement("span");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>span.classList.add("confetti");</p>
-<p class="p1"><span class="Apple-converted-space">    </span>span.innerText = hearts[Math.floor(Math.random()*hearts.length)];</p>
-<p class="p1"><span class="Apple-converted-space">    </span>span.style.left = Math.random()*100 + "vw";</p>
-<p class="p1"><span class="Apple-converted-space">    </span>span.style.animationDuration = 2 + Math.random()*1.5 + "s";</p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.body.appendChild(span);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>setTimeout(()=&gt;span.remove(), 3500);</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">function showPopup() {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('overlay').style.display = 'flex';</p>
-<p class="p1">}</p>
-<p class="p1">function closePopup() {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('overlay').style.display = 'none';</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">function sayYes() {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('overlay').style.display = 'none';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('finalPaper').style.display = 'block';</p>
-<p class="p1"><span class="Apple-converted-space">  </span>throwHearts();</p>
-<p class="p1"><span class="Apple-converted-space">  </span>startCountdown();</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">function showNote() {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>document.getElementById('hiddenNote').style.display = 'block';</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">// Countdown Timer</p>
-<p class="p1">function startCountdown() {</p>
-<p class="p1"><span class="Apple-converted-space">  </span>const targetDate = new Date("February 14, 2026 19:15:00").getTime();</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">  </span>setInterval(() =&gt; {</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const now = new Date().getTime();</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const diff = targetDate - now;</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>if (diff &lt;= 0) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>document.getElementById("countdown").innerHTML = "💖 It’s date time!! 💖";</p>
-<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>const days = Math.floor(diff / (1000 * 60 * 60 * 24));</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const minutes = Math.floor((diff / (1000 * 60)) % 60);</p>
-<p class="p1"><span class="Apple-converted-space">    </span>const seconds = Math.floor((diff / 1000) % 60);</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("countdown").innerHTML =</p>
-<p class="p1"><span class="Apple-converted-space">      </span>`💞 ${days}d ${hours}h ${minutes}m ${seconds}s until our date 💞`;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>}, 1000);</p>
-<p class="p1">}</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;/script&gt;</p>
-<p class="p2"><br></p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
+
+<audio id="loveSong" loop autoplay>
+  <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" onclick="showPopup()">
+  <h1>💌 Click Me!</h1>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="popup" onclick="event.stopPropagation()">
+    <h2>Will you be my Valentine? 💕</h2>
+    <button class="btn yes" onclick="sayYes()">Yes!</button>
+    <button class="btn no" onclick="closePopup()">No 😢</button>
+  </div>
+</div>
+
+<div id="finalPaper">
+  <h1>💘 It’s a Date!</h1>
+
+  <div id="countdown">
+    ⏳ Counting down to our date...
+  </div>
+
+  <p>Reservation at:</p>
+  <strong>
+    <p>317 Pacific Coast Highway<br>Huntington Beach, CA 92648</p>
+  </strong>
+  <p>🕖 7:15 PM — February 14</p>
+  <p><em>Duke's Huntington Beach</em></p>
+  <p>🐚 Ocean breeze, seafood, laughs & memories!</p>
+  <p>See you there, cutie! 💞</p>
+
+  <div id="hiddenNote">
+    💌 <em>I love you so much Katers — I can’t wait to see your beautiful self in the hotel that night.</em> 💗
+  </div>
+
+  <button onclick="showNote()" style="margin-top:12px; padding:10px 18px; font-size:18px; border:none; border-radius:10px; background:#ff5c8d; color:white; cursor:pointer;">
+    Open My Secret Note 💖
+  </button>
+</div>
+
+<script>
+
+// Confetti hearts
+function throwHearts() {
+  const hearts = ["💗","💖","💕","❤️","💘"];
+  for(let i=0;i<30;i++) {
+    let span = document.createElement("span");
+    span.classList.add("confetti");
+    span.innerText = hearts[Math.floor(Math.random()*hearts.length)];
+    span.style.left = Math.random()*100 + "vw";
+    span.style.animationDuration = 2 + Math.random()*1.5 + "s";
+    document.body.appendChild(span);
+    setTimeout(()=>span.remove(), 3500);
+  }
+}
+
+function showPopup() {
+  document.getElementById('overlay').style.display = 'flex';
+}
+function closePopup() {
+  document.getElementById('overlay').style.display = 'none';
+}
+
+function sayYes() {
+  document.getElementById('overlay').style.display = 'none';
+  document.getElementById('finalPaper').style.display = 'block';
+  throwHearts();
+  startCountdown();
+}
+
+function showNote() {
+  document.getElementById('hiddenNote').style.display = 'block';
+}
+
+// Countdown Timer
+function startCountdown() {
+  const targetDate = new Date("February 14, 2026 19:15:00").getTime();
+
+  setInterval(() => {
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+      document.getElementById("countdown").innerHTML = "💖 It’s date time!! 💖";
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const minutes = Math.floor((diff / (1000 * 60)) % 60);
+    const seconds = Math.floor((diff / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+      `💞 ${days}d ${hours}h ${minutes}m ${seconds}s until our date 💞`;
+  }, 1000);
+}
+
+</script>
+
 </body>
 </html>
